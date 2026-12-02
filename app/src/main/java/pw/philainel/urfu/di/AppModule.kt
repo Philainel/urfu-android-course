@@ -9,9 +9,11 @@ import org.koin.dsl.module
 import pw.philainel.urfu.BuildConfig
 import pw.philainel.urfu.data.remote.OpenLibraryApi
 import pw.philainel.urfu.data.repository.BookRepository
+import pw.philainel.urfu.data.repository.FavoriteBooksRepository
 import pw.philainel.urfu.data.repository.OpenLibraryBookRepository
 import pw.philainel.urfu.feature.book_details.BookDetailsViewModel
 import pw.philainel.urfu.feature.books.BooksViewModel
+import pw.philainel.urfu.feature.favorite.FavoriteViewModel
 import pw.philainel.urfu.network.RateLimitInterceptor
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
@@ -60,11 +62,25 @@ val appModule = module {
 		OpenLibraryBookRepository(get())
 	}
 
-	viewModel {
-		BooksViewModel(get())
+	single<FavoriteBooksRepository> {
+		FavoriteBooksRepository(get())
 	}
 
 	viewModel {
-		BookDetailsViewModel(get())
+		BooksViewModel(
+			get(),
+			get(),
+			get()
+		)
+	}
+
+	viewModel {
+		BookDetailsViewModel(
+			get(),
+			get<FavoriteBooksRepository>())
+	}
+
+	viewModel {
+		FavoriteViewModel(get<FavoriteBooksRepository>())
 	}
 }

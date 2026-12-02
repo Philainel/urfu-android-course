@@ -4,6 +4,7 @@ import android.app.Application
 import org.koin.android.ext.koin.androidContext
 import org.koin.core.context.GlobalContext.startKoin
 import pw.philainel.urfu.di.appModule
+import pw.philainel.urfu.di.databaseModule
 
 class App : Application() {
 
@@ -12,7 +13,7 @@ class App : Application() {
 
 		startKoin {
 			androidContext(this@App)
-			modules(appModule)
+			modules(appModule, databaseModule)
 		}
 	}
 }

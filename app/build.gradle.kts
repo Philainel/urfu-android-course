@@ -2,6 +2,7 @@ plugins {
 	alias(libs.plugins.android.application)
 	alias(libs.plugins.kotlin.compose)
 	id("com.google.android.libraries.mapsplatform.secrets-gradle-plugin")
+	id("com.google.devtools.ksp")
 }
 
 android {
@@ -39,6 +40,9 @@ android {
 
 dependencies {
 	implementation(platform(libs.androidx.compose.bom))
+	implementation(libs.androidx.room.common)
+	implementation(libs.androidx.room.ktx)
+	ksp("androidx.room:room-compiler:2.8.5")
 	implementation(libs.retrofit)
 	implementation(libs.retrofit.gson)
 	implementation(libs.coil.compose)
