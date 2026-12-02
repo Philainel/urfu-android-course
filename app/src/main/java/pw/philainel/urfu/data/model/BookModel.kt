@@ -7,3 +7,6 @@ data class BookModel(
 	val publishYear: Int,
 	val coverId: Long,
 )
+
+fun BookModel.coverUrl(size: String = "M"): String =
+	coverId.let { "https://covers.openlibrary.org/b/id/$it-$size.jpg" }

@@ -8,3 +8,8 @@ data class ExtendedBookModel(
 	val description: String,
 	val subjects: List<String>,
 )
+
+fun ExtendedBookModel.coverUrl(size: String = "L"): String? =
+	covers.firstOrNull()?.let {
+		"https://covers.openlibrary.org/b/id/$it-$size.jpg"
+	}

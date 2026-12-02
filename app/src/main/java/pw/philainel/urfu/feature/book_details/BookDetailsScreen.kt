@@ -25,6 +25,10 @@ import androidx.compose.ui.unit.sp
 import androidx.constraintlayout.compose.ConstraintLayout
 import androidx.constraintlayout.compose.Dimension
 import androidx.navigation.NavController
+import coil3.ImageLoader
+import coil3.compose.AsyncImage
+import org.koin.compose.koinInject
+import pw.philainel.urfu.data.model.coverUrl
 
 @Composable
 fun BookDetailsScreen(
@@ -34,6 +38,7 @@ fun BookDetailsScreen(
 	modifier: Modifier = Modifier
 ) {
 	val book by viewModel.book.collectAsStateWithLifecycle()
+	val imageLoader: ImageLoader = koinInject()
 	LaunchedEffect(bookKey) {
 		viewModel.loadBook(bookKey)
 	}
@@ -63,15 +68,17 @@ fun BookDetailsScreen(
 			)
 		}
 
-		Icon(
-			imageVector = Icons.Filled.Book,
+		AsyncImage(
+			model = book?.coverUrl() ?: "",
+			imageLoader = imageLoader,
 			contentDescription = "Book cover",
+			contentScale = ContentScale.Fit,
 			modifier = Modifier
 				.size(width = 130.dp, height = 190.dp)
 				.constrainAs(cover) {
 					top.linkTo(toolbar.bottom, margin = 16.dp)
 					start.linkTo(parent.start)
-			}
+				}
 		)
 
 		Text(

@@ -4,6 +4,6 @@ import pw.philainel.urfu.data.model.BookModel
 import pw.philainel.urfu.data.model.ExtendedBookModel
 
 abstract class BookRepository {
-	abstract fun getBooks(): List<BookModel>
-	abstract fun getBook(key: String): ExtendedBookModel?
+	abstract suspend fun getBooks(query: String): List<BookModel>
+	abstract suspend fun getBook(key: String): ExtendedBookModel?
 }

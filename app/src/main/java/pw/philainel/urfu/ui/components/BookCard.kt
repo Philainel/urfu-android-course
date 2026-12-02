@@ -14,8 +14,13 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
+import coil3.ImageLoader
+import coil3.compose.AsyncImage
+import org.koin.compose.koinInject
 import pw.philainel.urfu.data.model.BookModel
+import pw.philainel.urfu.data.model.coverUrl
 
 @Composable
 fun BookCard(
@@ -23,6 +28,7 @@ fun BookCard(
 	modifier: Modifier = Modifier,
 	onClick: (String) -> Unit = { },
 ) {
+	val imageLoader: ImageLoader = koinInject()
 	ElevatedCard(modifier = modifier
 		.fillMaxSize()
 		.padding(0.dp, 0.dp),
@@ -33,9 +39,11 @@ fun BookCard(
 		Row(
 			modifier = Modifier.height(100.dp)
 		) {
-			Icon(
-				imageVector = Icons.Filled.Book,
+			AsyncImage(
+				model = book.coverUrl(),
+				imageLoader = imageLoader,
 				contentDescription = null,
+				contentScale = ContentScale.Fit,
 				modifier = Modifier
 					.fillMaxHeight()
 					.aspectRatio(1f)
