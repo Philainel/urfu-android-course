@@ -40,6 +40,7 @@ android {
 
 dependencies {
 	implementation(platform(libs.androidx.compose.bom))
+	implementation(libs.androidx.material3)
 	implementation(libs.androidx.room.common)
 	implementation(libs.androidx.room.ktx)
 	ksp("androidx.room:room-compiler:2.8.5")

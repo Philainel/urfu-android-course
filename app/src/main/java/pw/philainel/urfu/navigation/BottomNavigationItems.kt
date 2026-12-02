@@ -22,7 +22,7 @@ sealed class BottomNavigationItems(
 		icon = Icons.Filled.Star
 	)
 	object ProfileScreenItem : BottomNavigationItems(
-		route = Routes.Profile,
+		route = Routes.ProfileGraph,
 		title = "Профиль",
 		icon = Icons.Filled.Person
 	)

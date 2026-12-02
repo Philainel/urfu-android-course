@@ -12,6 +12,7 @@ import androidx.compose.ui.Modifier
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import androidx.navigation.compose.navigation
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import org.koin.androidx.compose.koinViewModel
@@ -22,7 +23,9 @@ import pw.philainel.urfu.feature.books.BooksViewModel
 import pw.philainel.urfu.feature.favorite.FavoriteScreen
 import pw.philainel.urfu.feature.favorite.FavoriteViewModel
 import pw.philainel.urfu.feature.filter.FilterScreen
+import pw.philainel.urfu.feature.profile.ProfileEditScreen
 import pw.philainel.urfu.feature.profile.ProfileScreen
+import pw.philainel.urfu.feature.profile.ProfileViewModel
 
 
 @Composable
@@ -79,8 +82,43 @@ fun Screen() {
 				)
 			}
 
-			composable(Routes.Profile.route) {
-				ProfileScreen()
+			navigation(
+				route = Routes.ProfileGraph.route,
+				startDestination = Routes.Profile.route
+			) {
+				composable(Routes.Profile.route) { entry ->
+					val parentEntry = remember(entry) {
+						navController.getBackStackEntry(Routes.ProfileGraph.route)
+					}
+
+					val viewModel: ProfileViewModel = koinViewModel(
+						viewModelStoreOwner = parentEntry
+					)
+
+					ProfileScreen(
+						viewModel = viewModel,
+						onEdit = {
+							navController.navigate(Routes.ProfileEdit.route)
+						}
+					)
+				}
+
+				composable(Routes.ProfileEdit.route) { entry ->
+					val parentEntry = remember(entry) {
+						navController.getBackStackEntry(Routes.ProfileGraph.route)
+					}
+
+					val viewModel: ProfileViewModel = koinViewModel(
+						viewModelStoreOwner = parentEntry
+					)
+
+					ProfileEditScreen(
+						viewModel = viewModel,
+						onBack = {
+							navController.popBackStack()
+						}
+					)
+				}
 			}
 
 			composable(
