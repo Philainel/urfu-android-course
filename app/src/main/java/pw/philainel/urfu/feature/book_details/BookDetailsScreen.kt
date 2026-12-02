@@ -15,6 +15,8 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Book
+import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.FavoriteBorder
 import androidx.compose.material3.*
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester.Companion.createRefs
@@ -38,6 +40,8 @@ fun BookDetailsScreen(
 	modifier: Modifier = Modifier
 ) {
 	val book by viewModel.book.collectAsStateWithLifecycle()
+	val isFavorite by viewModel.isFavorite(book?.key ?: "")
+		.collectAsStateWithLifecycle(initialValue = false)
 	val imageLoader: ImageLoader = koinInject()
 	LaunchedEffect(bookKey) {
 		viewModel.loadBook(bookKey)
@@ -52,7 +56,7 @@ fun BookDetailsScreen(
 			.verticalScroll(rememberScrollState())
 			.padding(16.dp)
 	) {
-		val (toolbar, cover, title, year,
+		val (toolbar, cover, title, year, favorite,
 			subjects, descriptionTitle, description) = createRefs()
 
 		IconButton(
@@ -92,7 +96,28 @@ fun BookDetailsScreen(
 				width = Dimension.fillToConstraints
 			}
 		)
-
+		IconButton(
+			onClick = {
+				viewModel.toggleFavorite(book!!)
+			},
+			modifier = Modifier.constrainAs(favorite) {
+				top.linkTo(title.bottom)
+				start.linkTo(title.start)
+			}
+		) {
+			Icon(
+				imageVector = if (isFavorite) {
+					Icons.Default.Favorite
+				} else {
+					Icons.Default.FavoriteBorder
+				},
+				contentDescription = if (isFavorite) {
+					"Remove from favorites"
+				} else {
+					"Add to favorites"
+				}
+			)
+		}
 		Text(
 			text = "Published in ${book!!.publishYear}",
 			style = MaterialTheme.typography.bodyMedium,
