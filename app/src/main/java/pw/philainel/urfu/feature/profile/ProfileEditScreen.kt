@@ -1,6 +1,7 @@
 package pw.philainel.urfu.feature.profile
 
 import android.net.Uri
+import android.widget.TimePicker
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
@@ -34,6 +35,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import coil3.compose.AsyncImage
 import androidx.activity.result.PickVisualMediaRequest
+import androidx.compose.material.icons.filled.AccessTime
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.TimePicker
+import androidx.compose.material3.rememberTimePickerState
+import pw.philainel.urfu.data.notification.ClassReminderScheduler
+import java.time.LocalTime
 
 @Composable
 fun ProfileEditScreen(
@@ -51,7 +58,19 @@ fun ProfileEditScreen(
 		mutableStateOf(profile?.resumeUrl)
 	}
 
+	var favoriteClassTime by remember {
+		mutableStateOf(
+			profile?.favoriteClassTime?.let { minutes ->
+				"%02d:%02d".format(minutes / 60, minutes % 60)
+			} ?: ""
+		)
+	}
+	val validTime = favoriteClassTime.matches(
+		Regex("""(?:[01]\d|2[0-3]):[0-5]\d""")
+	)
+
 	var showAvatarDialog by remember { mutableStateOf(false) }
+	var showTimePicker by remember { mutableStateOf(false) }
 	var cameraUri by remember { mutableStateOf<Uri?>(null) }
 
 	val galleryLauncher = rememberLauncherForActivityResult(
@@ -125,6 +144,31 @@ fun ProfileEditScreen(
 
 		Spacer(Modifier.height(24.dp))
 
+		OutlinedTextField(
+			value = favoriteClassTime,
+			onValueChange = { favoriteClassTime = it },
+			label = { Text("Время любимой пары") },
+			placeholder = { Text("HH:mm") },
+			singleLine = true,
+			isError = !validTime,
+			trailingIcon = {
+				IconButton(onClick = { showTimePicker = true }) {
+					Icon(
+						imageVector = Icons.Default.AccessTime,
+						contentDescription = "Выбрать время"
+					)
+				}
+			},
+			supportingText = {
+				if (!validTime) {
+					Text("Введите время в формате HH:mm")
+				}
+			},
+			modifier = Modifier.fillMaxWidth()
+		)
+
+		Spacer(Modifier.height(24.dp))
+
 		Row(
 			modifier = Modifier.fillMaxWidth(),
 			horizontalArrangement = Arrangement.spacedBy(8.dp)
@@ -141,7 +185,14 @@ fun ProfileEditScreen(
 					viewModel.saveProfile(
 						profile!!.copy(
 							fullName = fullName!!,
-							resumeUrl = resumeUrl
+							resumeUrl = resumeUrl,
+							favoriteClassTime = if (validTime) {
+								val (hours, minutes) = favoriteClassTime.split(":")
+									.map(String::toInt)
+								hours * 60 + minutes
+							} else {
+								null
+							}
 						)
 					)
 					onBack()
@@ -196,6 +247,51 @@ fun ProfileEditScreen(
 					) {
 						Text("Отмена")
 					}
+				}
+			}
+		)
+	}
+	if (showTimePicker) {
+		val initialTime = runCatching {
+			LocalTime.parse(favoriteClassTime)
+		}.getOrNull() ?: LocalTime.now()
+
+		val timePickerState = rememberTimePickerState(
+			initialHour = initialTime.hour,
+			initialMinute = initialTime.minute,
+			is24Hour = true
+		)
+
+		AlertDialog(
+			onDismissRequest = {
+				showTimePicker = false
+			},
+			title = {
+				Text("Выберите время")
+			},
+			text = {
+				TimePicker(state = timePickerState)
+			},
+			confirmButton = {
+				TextButton(
+					onClick = {
+						favoriteClassTime = "%02d:%02d".format(
+							timePickerState.hour,
+							timePickerState.minute
+						)
+						showTimePicker = false
+					}
+				) {
+					Text("ОК")
+				}
+			},
+			dismissButton = {
+				TextButton(
+					onClick = {
+						showTimePicker = false
+					}
+				) {
+					Text("Отмена")
 				}
 			}
 		)

@@ -1,6 +1,7 @@
 package pw.philainel.urfu.feature.profile
 
 import android.net.Uri
+import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -8,6 +9,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import pw.philainel.urfu.data.local.storage.ProfileFileStorage
 import pw.philainel.urfu.data.model.ProfileModel
+import pw.philainel.urfu.data.notification.ClassReminderScheduler
 import pw.philainel.urfu.data.repository.ProfileRepository
 
 data class ProfileUiState(
@@ -18,7 +20,8 @@ data class ProfileUiState(
 
 class ProfileViewModel(
 	private val repository: ProfileRepository,
-	private val fileStorage: ProfileFileStorage
+	private val fileStorage: ProfileFileStorage,
+	private val reminderScheduler: ClassReminderScheduler
 ) : ViewModel() {
 
 	private val _uiState = MutableStateFlow(ProfileUiState(loading = true))
@@ -38,14 +41,28 @@ class ProfileViewModel(
 		}
 	}
 
-	fun saveProfile(profile: ProfileModel) {
+	fun saveProfile(profile: ProfileModel, onSaved: () -> Unit = {}) {
 		viewModelScope.launch {
 			try {
 				repository.saveProfile(profile)
+
+				reminderScheduler.cancel()
+
+				if (profile.favoriteClassTime != null) {
+					reminderScheduler.requestExactAlarmPermission()
+
+					reminderScheduler.schedule(
+						fullName = profile.fullName,
+						time = profile.favoriteClassTime
+					)
+				}
+
 				_uiState.value = _uiState.value.copy(
 					profile = profile,
 					error = null
 				)
+
+				onSaved()
 			} catch (e: Exception) {
 				_uiState.value = _uiState.value.copy(
 					error = e.message ?: "Failed to save profile"
@@ -110,4 +127,5 @@ class ProfileViewModel(
 	fun getResumeUri(): Uri = fileStorage.getResumeUri()
 
 	fun hasResume(): Boolean = fileStorage.hasResume()
+
 }

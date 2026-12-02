@@ -15,7 +15,10 @@ class ProfileRepository(context: Context) {
 		ProfileModel(
 			fullName = preferences.getString("fullName", "") ?: "",
 			avatarUri = preferences.getString("avatarUri", null),
-			resumeUrl = preferences.getString("resumeUrl", "") ?: ""
+			resumeUrl = preferences.getString("resumeUrl", "") ?: "",
+			favoriteClassTime = preferences
+				.getInt("favoriteClassTime", -1)
+				.takeIf { it >= 0 }
 		)
 	}
 
@@ -25,6 +28,7 @@ class ProfileRepository(context: Context) {
 				.putString("fullName", profile.fullName)
 				.putString("avatarUri", profile.avatarUri)
 				.putString("resumeUrl", profile.resumeUrl)
+				.putInt("favoriteClassTime", profile.favoriteClassTime ?: -1)
 				.apply()
 		}
 }
