@@ -8,6 +8,7 @@ import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.module
 import pw.philainel.urfu.BuildConfig
 import pw.philainel.urfu.data.local.storage.ProfileFileStorage
+import pw.philainel.urfu.data.notification.ClassReminderScheduler
 import pw.philainel.urfu.data.remote.OpenLibraryApi
 import pw.philainel.urfu.data.repository.BookRepository
 import pw.philainel.urfu.data.repository.FavoriteBooksRepository
@@ -101,7 +102,11 @@ val appModule = module {
 	viewModel {
 		ProfileViewModel(
 			get(),
+			get(),
 			get()
 		)
+	}
+	single {
+		ClassReminderScheduler(androidContext())
 	}
 }
