@@ -883,9 +883,9 @@ class MockBookRepository : BookRepository() {
 		)
 	)
 
-	override fun getBooks(): List<BookModel> = books
+	override suspend fun getBooks(query: String): List<BookModel> = books
 
-	override fun getBook(key: String): ExtendedBookModel? {
+	override suspend fun getBook(key: String): ExtendedBookModel? {
 		return extendedBooks.find { it.key == key }
 	}
 }

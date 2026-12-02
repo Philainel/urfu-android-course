@@ -1,6 +1,7 @@
 plugins {
 	alias(libs.plugins.android.application)
 	alias(libs.plugins.kotlin.compose)
+	id("com.google.android.libraries.mapsplatform.secrets-gradle-plugin")
 }
 
 android {
@@ -32,11 +33,16 @@ android {
 	}
 	buildFeatures {
 		compose = true
+		buildConfig = true
 	}
 }
 
 dependencies {
 	implementation(platform(libs.androidx.compose.bom))
+	implementation(libs.retrofit)
+	implementation(libs.retrofit.gson)
+	implementation(libs.coil.compose)
+	implementation(libs.coil.network.okhttp)
 	implementation(libs.androidx.constraintlayout.compose)
 	implementation(libs.androidx.navigation.compose)
 	implementation(libs.androidx.compose.material.icons.core)

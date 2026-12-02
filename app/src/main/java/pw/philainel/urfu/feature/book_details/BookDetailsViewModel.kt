@@ -1,5 +1,6 @@
 package pw.philainel.urfu.feature.book_details
 
+import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -14,7 +15,15 @@ class BookDetailsViewModel(private val repository: BookRepository) : ViewModel()
 
 	fun loadBook(key: String) {
 		viewModelScope.launch {
-			_book.value = repository.getBook(key)
+			try {
+				_book.value = repository.getBook(key)
+			}
+			catch (exception: Exception) {
+				Log.d("BOOKDETAILSCREEN", "Crashed", exception)
+			}
+			finally {
+				Log.d("BOOKDETAILSCREEN", "Finished")
+			}
 		}
 	}
 }
