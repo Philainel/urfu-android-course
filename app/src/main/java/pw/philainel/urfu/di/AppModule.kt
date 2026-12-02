@@ -7,13 +7,16 @@ import org.koin.android.ext.koin.androidContext
 import org.koin.core.module.dsl.viewModel
 import org.koin.dsl.module
 import pw.philainel.urfu.BuildConfig
+import pw.philainel.urfu.data.local.storage.ProfileFileStorage
 import pw.philainel.urfu.data.remote.OpenLibraryApi
 import pw.philainel.urfu.data.repository.BookRepository
 import pw.philainel.urfu.data.repository.FavoriteBooksRepository
 import pw.philainel.urfu.data.repository.OpenLibraryBookRepository
+import pw.philainel.urfu.data.repository.ProfileRepository
 import pw.philainel.urfu.feature.book_details.BookDetailsViewModel
 import pw.philainel.urfu.feature.books.BooksViewModel
 import pw.philainel.urfu.feature.favorite.FavoriteViewModel
+import pw.philainel.urfu.feature.profile.ProfileViewModel
 import pw.philainel.urfu.network.RateLimitInterceptor
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
@@ -82,5 +85,23 @@ val appModule = module {
 
 	viewModel {
 		FavoriteViewModel(get<FavoriteBooksRepository>())
+	}
+
+	single {
+		ProfileRepository(androidContext())
+	}
+
+	single {
+		ProfileFileStorage(
+			androidContext(),
+			get<OkHttpClient>()
+		)
+	}
+
+	viewModel {
+		ProfileViewModel(
+			get(),
+			get()
+		)
 	}
 }
