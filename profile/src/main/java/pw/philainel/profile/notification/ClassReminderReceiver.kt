@@ -1,7 +1,8 @@
-package pw.philainel.urfu.receiver
+package pw.philainel.profile.notification
 
 import android.Manifest
 import android.R
+import android.app.Activity
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
@@ -11,11 +12,10 @@ import android.content.Intent
 import androidx.annotation.RequiresPermission
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
-import pw.philainel.urfu.MainActivity
-import pw.philainel.urfu.data.notification.ClassReminderScheduler
 
-class ClassReminderReceiver : BroadcastReceiver() {
-
+class ClassReminderReceiver(
+	val activityClass: Class<out Activity>
+) : BroadcastReceiver() {
 	@RequiresPermission(Manifest.permission.POST_NOTIFICATIONS)
 	override fun onReceive(context: Context, intent: Intent) {
 		val fullName = intent.getStringExtra(
@@ -26,7 +26,7 @@ class ClassReminderReceiver : BroadcastReceiver() {
 
 		val activityIntent = Intent(
 			context,
-			MainActivity::class.java
+			activityClass
 		).apply {
 			flags = Intent.FLAG_ACTIVITY_NEW_TASK or
 					Intent.FLAG_ACTIVITY_CLEAR_TOP

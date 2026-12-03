@@ -1,11 +1,12 @@
-package pw.philainel.urfu.data.notification
+package pw.philainel.profile.notification
 
 import android.app.AlarmManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
-import pw.philainel.urfu.receiver.ClassReminderReceiver
+import android.provider.Settings
+import pw.philainel.profile.notification.ClassReminderReceiver
 import java.time.LocalDateTime
 import java.time.LocalTime
 import java.time.ZoneId
@@ -23,7 +24,7 @@ class ClassReminderScheduler(
 
 		if (!alarmManager.canScheduleExactAlarms()) {
 			val intent = Intent(
-				android.provider.Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM
+				Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM
 			).apply {
 				data = Uri.parse("package:${context.packageName}")
 				addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)

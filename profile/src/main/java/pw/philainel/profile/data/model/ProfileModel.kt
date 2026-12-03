@@ -1,4 +1,4 @@
-package pw.philainel.urfu.data.model
+package pw.philainel.profile.data.model
 
 data class ProfileModel(
 	val fullName: String,

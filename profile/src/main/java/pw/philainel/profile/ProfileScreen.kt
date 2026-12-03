@@ -1,4 +1,4 @@
-package pw.philainel.urfu.feature.profile
+package pw.philainel.profile
 
 import android.content.Intent
 import androidx.compose.foundation.layout.Column
