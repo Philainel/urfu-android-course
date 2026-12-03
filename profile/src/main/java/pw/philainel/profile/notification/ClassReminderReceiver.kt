@@ -13,9 +13,7 @@ import androidx.annotation.RequiresPermission
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 
-class ClassReminderReceiver(
-	val activityClass: Class<out Activity>
-) : BroadcastReceiver() {
+class ClassReminderReceiver : BroadcastReceiver() {
 	@RequiresPermission(Manifest.permission.POST_NOTIFICATIONS)
 	override fun onReceive(context: Context, intent: Intent) {
 		val fullName = intent.getStringExtra(
@@ -24,10 +22,12 @@ class ClassReminderReceiver(
 
 		createNotificationChannel(context)
 
-		val activityIntent = Intent(
-			context,
-			activityClass
-		).apply {
+		val activityClassName = intent.getStringExtra(
+			ClassReminderScheduler.EXTRA_ACTIVITY_CLASS
+		) ?: return
+
+		val activityIntent = Intent().apply {
+			setClassName(context.packageName, activityClassName)
 			flags = Intent.FLAG_ACTIVITY_NEW_TASK or
 					Intent.FLAG_ACTIVITY_CLEAR_TOP
 		}

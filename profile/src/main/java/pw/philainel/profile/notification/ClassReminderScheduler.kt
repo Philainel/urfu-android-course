@@ -1,18 +1,19 @@
 package pw.philainel.profile.notification
 
+import android.app.Activity
 import android.app.AlarmManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.provider.Settings
-import pw.philainel.profile.notification.ClassReminderReceiver
 import java.time.LocalDateTime
 import java.time.LocalTime
 import java.time.ZoneId
 
 class ClassReminderScheduler(
-	private val context: Context
+	private val context: Context,
+	private val activityClass: Class<out Activity>
 ) {
 	private val alarmManager =
 		context.getSystemService(Context.ALARM_SERVICE) as AlarmManager
@@ -52,9 +53,8 @@ class ClassReminderScheduler(
 		}
 
 		val intent = Intent(context, ClassReminderReceiver::class.java).apply {
-			action = ACTION_CLASS_REMINDER
-			data = Uri.parse("class-reminder://favorite-class")
 			putExtra(EXTRA_FULL_NAME, fullName)
+			putExtra(EXTRA_ACTIVITY_CLASS, activityClass.name)
 		}
 
 		val pendingIntent = PendingIntent.getBroadcast(
@@ -100,5 +100,7 @@ class ClassReminderScheduler(
 			"extra_full_name"
 
 		private const val REQUEST_CODE = 1001
+
+		const val EXTRA_ACTIVITY_CLASS = "extra_activity_class"
 	}
 }

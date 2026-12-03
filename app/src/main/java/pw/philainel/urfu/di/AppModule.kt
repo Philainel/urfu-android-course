@@ -18,6 +18,7 @@ import pw.philainel.urfu.feature.book_details.BookDetailsViewModel
 import pw.philainel.urfu.feature.books.BooksViewModel
 import pw.philainel.urfu.feature.favorite.FavoriteViewModel
 import pw.philainel.profile.ProfileViewModel
+import pw.philainel.urfu.MainActivity
 import pw.philainel.urfu.network.RateLimitInterceptor
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
@@ -107,6 +108,6 @@ val appModule = module {
 		)
 	}
 	single {
-		ClassReminderScheduler(androidContext())
+		ClassReminderScheduler(androidContext(), MainActivity::class.java)
 	}
 }
