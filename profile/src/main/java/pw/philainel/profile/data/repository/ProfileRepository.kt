@@ -1,9 +1,9 @@
-package pw.philainel.urfu.data.repository
+package pw.philainel.profile.data.repository
 
 import android.content.Context
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import pw.philainel.urfu.data.model.ProfileModel
+import pw.philainel.profile.data.model.ProfileModel
 
 class ProfileRepository(context: Context) {
 	private val preferences = context.getSharedPreferences(

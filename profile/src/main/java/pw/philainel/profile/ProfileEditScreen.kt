@@ -1,7 +1,6 @@
-package pw.philainel.urfu.feature.profile
+package pw.philainel.profile
 
 import android.net.Uri
-import android.widget.TimePicker
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
@@ -39,7 +38,6 @@ import androidx.compose.material.icons.filled.AccessTime
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.TimePicker
 import androidx.compose.material3.rememberTimePickerState
-import pw.philainel.urfu.data.notification.ClassReminderScheduler
 import java.time.LocalTime
 
 @Composable

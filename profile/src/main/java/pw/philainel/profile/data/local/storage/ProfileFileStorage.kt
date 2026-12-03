@@ -1,4 +1,4 @@
-package pw.philainel.urfu.data.local.storage
+package pw.philainel.profile.data.local.storage
 
 import android.content.Context
 import android.net.Uri

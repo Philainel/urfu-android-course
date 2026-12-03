@@ -23,9 +23,9 @@ import pw.philainel.urfu.feature.books.BooksViewModel
 import pw.philainel.urfu.feature.favorite.FavoriteScreen
 import pw.philainel.urfu.feature.favorite.FavoriteViewModel
 import pw.philainel.urfu.feature.filter.FilterScreen
-import pw.philainel.urfu.feature.profile.ProfileEditScreen
-import pw.philainel.urfu.feature.profile.ProfileScreen
-import pw.philainel.urfu.feature.profile.ProfileViewModel
+import pw.philainel.profile.ProfileEditScreen
+import pw.philainel.profile.ProfileScreen
+import pw.philainel.profile.ProfileViewModel
 
 
 @Composable

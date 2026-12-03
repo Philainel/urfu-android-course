@@ -1,16 +1,15 @@
-package pw.philainel.urfu.feature.profile
+package pw.philainel.profile
 
 import android.net.Uri
-import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
-import pw.philainel.urfu.data.local.storage.ProfileFileStorage
-import pw.philainel.urfu.data.model.ProfileModel
-import pw.philainel.urfu.data.notification.ClassReminderScheduler
-import pw.philainel.urfu.data.repository.ProfileRepository
+import pw.philainel.profile.data.local.storage.ProfileFileStorage
+import pw.philainel.profile.data.model.ProfileModel
+import pw.philainel.profile.notification.ClassReminderScheduler
+import pw.philainel.profile.data.repository.ProfileRepository
 
 data class ProfileUiState(
 	val profile: ProfileModel? = null,
