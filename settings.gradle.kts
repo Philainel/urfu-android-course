@@ -24,4 +24,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "Urfu"
 include(":app")
- 
+include(":profile")

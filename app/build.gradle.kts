@@ -1,6 +1,8 @@
 plugins {
 	alias(libs.plugins.android.application)
 	alias(libs.plugins.kotlin.compose)
+	id("com.google.android.libraries.mapsplatform.secrets-gradle-plugin")
+	id("com.google.devtools.ksp")
 }
 
 android {
@@ -32,11 +34,26 @@ android {
 	}
 	buildFeatures {
 		compose = true
+		buildConfig = true
 	}
 }
 
 dependencies {
 	implementation(platform(libs.androidx.compose.bom))
+	implementation(project(":profile"))
+	implementation(libs.androidx.material3)
+	implementation(libs.androidx.room.common)
+	implementation(libs.androidx.room.ktx)
+	ksp("androidx.room:room-compiler:2.8.5")
+	implementation(libs.retrofit)
+	implementation(libs.retrofit.gson)
+	implementation(libs.coil.compose)
+	implementation(libs.coil.network.okhttp)
+	implementation(libs.androidx.constraintlayout.compose)
+	implementation(libs.androidx.navigation.compose)
+	implementation(libs.androidx.compose.material.icons.core)
+	implementation(libs.androidx.compose.material.icons.extended)
+	implementation(libs.koin.androidx.compose)
 	implementation(libs.androidx.activity.compose)
 	implementation(libs.androidx.compose.material3)
 	implementation(libs.androidx.compose.ui)
